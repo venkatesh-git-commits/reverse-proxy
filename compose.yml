@@ -1,49 +1,22 @@
 services:
-  bus_booking:
-    image: shaikmustafa/paytm:bus
+  food:
+    container_name: food_container
+    build: ./food/
     ports:
       - "1111:80"
-    deploy: 
-      replicas: 2
-    networks:
-      - bus
-    volumes:
-      - bus_vol:/opt/bus_volume
-  movie_booking:
-    image: shaikmustafa/paytm:movie
+
+  instamart:
+    container_name: instamart_container
+    build: ./instamart/
     ports:
       - "2222:80"
-    deploy:
-      replicas: 3
-    networks:
-      - movie
-    volumes:
-      - movie_vol:/opt/movie_volume
-  bank:
-    image: shaikmustafa/paytm:bank
+
+  reverse:
+    container_name: reverse_proxy
+    build: ./
     ports:
       - "3333:80"
-    deploy:
-      replicas: 2
-    networks:
-      - bank
-    volumes:
-      - bank_vol:/opt/bank_volume
+    depends_on:
+      - food
+      - instamart
 
-networks:
-  bus:
-    driver: overlay
-  movie:
-    driver: overlay
-  bank:
-    driver: overlay
-
-volumes:
-  bus_vol:
-  movie_vol:
-  bank_vol:
-    driver: local
-    driver_opts:
-      type: nfs
-      o: addr=172.31.13.183,rw
-      device: ":/shared/data"
