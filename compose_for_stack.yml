@@ -1,0 +1,21 @@
+services:
+  bus_service:
+    container_name: bus
+    image: venkatesh676/bus
+    ports:
+      - "1111:80"
+  flight_service:
+    container_name: flight
+    image: venkatesh676/flight
+    ports:
+      - "2222:80"
+  reverse_service:
+    container_name: reverse_proxy
+    image: venkatesh676/reverse
+    ports:
+      - "3333:80"
+    depends_on:
+      - flight_service
+      - bus_service
+
+
